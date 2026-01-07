@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido Interactivo</title>
+
+<style>
+body {
+  background-color: #ffe4e1;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+h1 {
+  font-size: 45px;
+  color: #d6336c;
+  margin-top: 50px;
+}
+
+h2 {
+  color: #d6336c;
+  min-height: 50px;
+}
+
+button {
+  font-size: 22px;
+  padding: 10px 20px;
+  margin: 15px;
+  border: none;
+  border-radius: 10px;
+  background-color: #ff69b4;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#yes2 {
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 5px #ff69b4; }
+  100% { box-shadow: 0 0 20px #ff1493; }
+}
+
+#no, #no2 {
+  position: absolute;
+  z-index: 10;
+}
+
+#secondQuestion, #final {
+  display: none;
+  margin-top: 40px;
+}
+
+#finalMessage {
+  font-size: 28px;
+  color: #d6336c;
+  line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Hola 😊</h1>
+
+<h2 id="firstQuestion">¿Puedo hacerte una pregunta?</h2>
+<button id="yes">Sí</button>
+<button id="no">No</button>
+
+<div id="secondQuestion">
+  <h2>¿Me pasas tu WhatsApp?</h2>
+  <button id="yes2">Claro</button>
+  <button id="no2">No</button>
+</div>
+
+<div id="final">
+  <h1 id="finalMessage">
+    gracias por brindarme tu confianza cada dia y espero que cada dia que pase nos conozcamos mejor
+  </h1>
+</div>
+
+<script>
+// --- Elementos ---
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const no2 = document.getElementById("no2");
+const yes2 = document.getElementById("yes2");
+const secondQuestion = document.getElementById("secondQuestion");
+const final = document.getElementById("final");
+const firstQuestion = document.getElementById("firstQuestion");
+
+// --- Botón NO primera pregunta escurridizo ---
+no.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - no.offsetWidth);
+  const y = Math.random() * (window.innerHeight - no.offsetHeight);
+  no.style.left = x + "px";
+  no.style.top = y + "px";
+});
+
+// --- Primera pregunta ---
+yes.addEventListener("click", () => {
+  yes.style.display = "none";
+  no.style.display = "none";
+  firstQuestion.style.display = "none";
+  secondQuestion.style.display = "block";
+
+  // Posición inicial botón NO segunda pregunta
+  no2.style.left = "50%";
+  no2.style.top = "50%";
+});
+
+// --- Botón NO segunda pregunta escurridizo ---
+no2.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - no2.offsetWidth);
+  const y = Math.random() * (window.innerHeight - no2.offsetHeight);
+  no2.style.left = x + "px";
+  no2.style.top = y + "px";
+  no2.style.backgroundColor = `hsl(${Math.random()*360}, 80%, 60%)`;
+});
+
+// --- Botón Sí segunda pregunta ---
+yes2.addEventListener("click", () => {
+  secondQuestion.style.display = "none";
+  final.style.display = "block";
+});
+</script>
+
+</body>
+</html>
